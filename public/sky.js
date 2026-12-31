@@ -109,6 +109,7 @@ function robotCommit(ctx,out,when){
 }
 $('sound').onclick=()=>{
   enabled=!enabled
+  holidayMusic.muted=!enabled
 
   $('sound').textContent=enabled?'?  May tunog':'?  Walang tunog'
   $('sound').setAttribute('aria-pressed',enabled)
@@ -307,10 +308,14 @@ const jokes=[
 ]
 let start=null,round=0,last=-1,next=0,bursts=[]
 $('launch').onclick=()=>{
+  if(celebration!==null)bursts=bursts.filter(b=>b.time<performance.now())
   celebration=null
   document.body.classList.remove('welcome')
+  holidayMusic.pause()
+  holidayMusic.currentTime=0
   welcomeAudio?.stop()
   welcomeAudio=null
+  isJet=round%2===0
   if(window.AudioContext){
     audio??=new AudioContext()
     if(!master){
@@ -321,8 +326,6 @@ $('launch').onclick=()=>{
     audio.resume()
     ignition(audio,master)
   }
-  isJet=round%2===0
-
   $('hint').hidden=true
   $('launch').disabled=true
   $('review').hidden=true
@@ -409,6 +412,53 @@ document.addEventListener('click',event=>{
   burst(now+85,x,y,colors[(color+1)%colors.length],.12)
 })
 
+const holidayMusic=new Audio('christmas.wav')
+holidayMusic.preload='auto'
+holidayMusic.volume=.82
+const holidayShots=[
+  ...finale,[4.6,.17,.32,.21],[5.25,.8,.42,.18],[6,.22,.54,.16],
+  [6.3,.74,.24,.24],[7.4,.32,.18,.22],[8.3,.85,.52,.18],
+  [9,.14,.3,.23],[9.25,.66,.19,.21],[9.56,.27,.46,.18],
+  [10.2,.83,.25,.27],[10.26,.17,.25,.27]
+]
+let holidayBuffer
+function holidayFireworks(ctx){
+  const rate=ctx.sampleRate
+  const track=ctx.createBuffer(2,12*rate,rate)
+  for(let channel=0;channel<2;channel++){
+    const samples=track.getChannelData(channel)
+    const original=fireworksSound.getChannelData(channel)
+    for(let i=0;i<original.length;i++)samples[i]=original[i]*.38
+    holidayShots.forEach(([time,x],index)=>{
+      const pan=Math.sqrt(channel?x:1-x)
+      // Whistling rockets rise into the aerial shells.
+      if(index%3===0 && time>.7){
+        let phase=0
+        for(let i=0;i<rate*.6;i++){
+          const t=i/rate
+          phase+=tau*(550+1250*t+65*Math.sin(t*43))/rate
+          samples[Math.floor((time-.6)*rate)+i]+=.044*pan*Math.sin(phase)*Math.sin(Math.PI*t/.6)
+        }
+      }
+      if(index<finale.length)return
+      const start=Math.floor(time*rate)
+      const speed=[.74,1.25,1.7][index%3]
+      for(let i=0;i<rate*1.6;i++){
+        samples[start+i]+=.42*pan*original[Math.floor(i*speed)]*Math.exp(-3*i/rate)
+      }
+      // Short chains of firecrackers between larger booms.
+      if(index%2===0){
+        for(let j=0;j<9;j++){
+          const offset=start+Math.floor((.13+j*.066+rand()*.025)*rate)
+          for(let i=0;i<rate*.045;i++){
+            samples[offset+i]+=(rand()*2-1)*.19*pan*Math.exp(-110*i/rate)
+          }
+        }
+      }
+    })
+  }
+  return track
+}
 let welcomeAt=Infinity, celebration=null, welcomeAudio=null
 function welcome(now){
   welcomeAt=Infinity
@@ -419,12 +469,14 @@ function welcome(now){
   $('hint').textContent='Mula kina Sir JetDev at Sir Daniel • Pindutin para ulitin ↓'
   $('launch').hidden=false
   $('launch').disabled=false
-  for(const [i,[delay,x,y,radius]] of finale.entries()){
+  for(const [i,[delay,x,y,radius]] of holidayShots.entries()){
     burst(now+delay*1000,x,Math.max(.16,y),colors[i%colors.length],radius)
   }
-  if(audio && fireworksSound && enabled){
+  holidayMusic.play().catch(()=>{})
+  if(audio && fireworksSound){
     welcomeAudio=audio.createBufferSource()
-    welcomeAudio.buffer=fireworksSound
+    holidayBuffer??=holidayFireworks(audio)
+    welcomeAudio.buffer=holidayBuffer
     welcomeAudio.connect(master)
     welcomeAudio.start()
   }
