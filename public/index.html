@@ -2,7 +2,7 @@
 <html lang="ceb">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Putukan Mo Ko! • 2027</title>
+<title>Putukan ni Sir Daniel Zan Baltazar • 2027</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#fff5dc;background:radial-gradient(ellipse at 50% 105%,#eb6380,#603699 36%,#24175a 66%,#0c0c30 96%);font-family:Arial,sans-serif;text-align:center}
@@ -11,7 +11,7 @@ header{position:absolute;top:0;width:100%;padding:clamp(15px,3vw,38px) 5%;displa
 b{color:#ffdc79}
 button{font:bold 14px Arial;color:inherit;cursor:pointer;border-radius:50px;padding:10px 16px;background:#18133d99;border:1px solid #ffffff55}
 main{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:100svh;padding:68px 0 11vh;transition:opacity .3s}
-svg{height:min(24svh,43vw);animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 0 22px #ff967d55)}
+.ship{position:relative;height:min(27svh,49vw);aspect-ratio:180/217;animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 0 22px #ff967d55)}
 @keyframes bob{0%,100%{transform:rotate(14deg)}50%{transform:translateY(-9px) rotate(21deg)}}
 h1,strong{font-family:"Arial Black",Arial,sans-serif;font-weight:1000;letter-spacing:-.065em;line-height:1;margin:0;text-shadow:0 .07em #872861,0 .105em #281340}
 h1{font-size:min(10.8vw,9svh);transform:rotate(-3deg);margin-bottom:.06em}
@@ -21,11 +21,27 @@ p{font-size:clamp(15px,2.3svh,22px);font-weight:bold;margin:4svh 12px 3svh;text-
 #launch:hover{transform:translateY(-4px) scale(1.04)}
 output{display:grid;place-items:center;font:bold 28vmin Arial;color:#ffdb66;text-shadow:0 7px #d94158}
 .busy main{opacity:0;pointer-events:none}
+
+svg{height:100%;display:block}
+.pilot,.medal{border-radius:50%;overflow:hidden;border:4px solid #65e5ff;box-shadow:0 0 0 4px #251641}
+.pilot{position:absolute;width:44%;aspect-ratio:1;left:28%;top:23%;object-fit:cover;transform:rotate(-14deg)}
+header b{text-align:left;max-width:60%;line-height:1.45}
+#sky{z-index:-1}
+#show{z-index:0}
+main{z-index:1}
+.done .ship,.done h1,.done strong{display:none}
+.medal{width:min(53vw,32svh);aspect-ratio:1;margin:0 auto 2.5svh;border:7px solid #ffdb65;box-shadow:0 0 0 5px #341650,0 0 48px #ffbd5266;animation:pop .55s both}
+.medal img{width:100%;transform:scale(1.36);transform-origin:35% 16%}
+small{font-weight:900;color:#ffdf72;letter-spacing:.1em;font-size:clamp(11px,2vmin,20px)}
+.quote{background:#fff6dc;color:#271444;padding:.45em .65em;border-radius:.5em;margin-top:2.5svh;box-shadow:0 7px #f54a62,0 12px #26103f;font:1000 min(7vw,7svh) "Arial Black",Arial;letter-spacing:-.055em;position:relative;animation:pop .4s .4s both}
+.quote:before{content:"";position:absolute;bottom:99%;left:48%;border:14px solid transparent;border-bottom-color:#fff6dc}
+@keyframes pop{from{transform:scale(.1) rotate(-12deg);opacity:0}70%{transform:scale(1.08) rotate(3deg)}to{transform:rotate(-2deg)}}
+p{max-width:92vw;text-wrap:balance}
 </style>
 <canvas id="sky"></canvas>
-<header><b>✦ &nbsp; PUTUKAN MO KO!</b><button id="sound" aria-pressed="true">♪ &nbsp; Sound on</button></header>
+<header><b>✦ &nbsp; PUTUKAN NI SIR DANIEL ZAN BALTAZAR</b><button id="sound" aria-pressed="true">♪ &nbsp; Sound on</button></header>
 <main>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 217" aria-label="Nakangisi nga rocket" role="img">
+<div class="ship"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 217" aria-label="Rocket ni Sir Daniel" role="img">
 <g stroke="#211439" stroke-width="5" stroke-linejoin="round">
 <path fill="#ff7435" d="M66 150Q60 175 90 212Q120 175 114 150Z"/>
 <path fill="#fff379" stroke="none" d="M78 157Q75 175 90 194Q105 175 102 157Z"/>
@@ -39,10 +55,15 @@ output{display:grid;place-items:center;font:bold 28vmin Arial;color:#ffdb66;text
 <circle cx="90" cy="89" r="24" fill="#29204b"/>
 <path d="M76 86Q80 76 84 86M96 86Q100 76 104 86" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
 <path d="M80 94H100Q90 113 80 94" fill="#ff798f" stroke="none"/>
-</g></svg>
+</g></svg><img class="pilot" src="baltazar.jpg" alt="Sir Daniel Zan Baltazar"></div>
+<section id="review" aria-live="polite" hidden>
+<div class="medal"><img src="baltazar.jpg" alt="Sir Daniel Zan Baltazar"></div>
+<small>★ &nbsp; SIR DANIEL ZAN BALTAZAR &nbsp; ★</small>
+<div class="quote">“pwd na web developer”</div>
+</section>
 <h1>Happy New Year!</h1><strong>2027</strong>
-<p id="joke" aria-live="polite">Bag-ong tuig, pareho gihapong nawng.</p>
-<button id="launch">Putuka na! &nbsp; ↗</button>
+<p id="joke" aria-live="polite">Sir, i-deploy na nako? Sa langit lang sa?</p>
+<button id="launch">I-launch si Sir! &nbsp; ↗</button>
 </main>
 <canvas id="show"></canvas>
 <output id="count"></output>

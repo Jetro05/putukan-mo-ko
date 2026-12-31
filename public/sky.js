@@ -34,16 +34,15 @@ function resize(){
 }
 resize()
 addEventListener('resize',resize)
-const rocket=new Image(), points=[]
-rocket.onload=()=>{
-  const ctx=document.createElement('canvas').getContext('2d')
-  ctx.drawImage(rocket,0,0,90,109)
-  const pixels=ctx.getImageData(0,0,90,109).data
-  for(let y=0;y<109;y+=2)for(let x=0;x<90;x+=2){
-    const i=(y*90+x)*4
-    if(pixels[i+3]>140 && pixels[i]+pixels[i+1]>140)
-      points.push([(x-45)/109,(y-54)/109,'rgb('+pixels.slice(i,i+3).join(',')+')'])
-  }
+const rocket=new Image(), pilot=document.querySelector('.pilot')
+function drawPilot(x,y,r){
+  if(!pilot.naturalWidth)return
+  fx.save()
+  fx.beginPath()
+  fx.arc(x,y,r,0,tau)
+  fx.clip()
+  fx.drawImage(pilot,x-r*.98,y-r*.85,r*2.55,r*2.55)
+  fx.restore()
 }
 rocket.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(document.querySelector('svg').outerHTML)
 let audio,enabled=true
@@ -63,7 +62,12 @@ function effect(from,to,duration){
   o.connect(g).connect(audio.destination)
   o.start();o.stop(t+duration)
 }
-const jokes=['Nikalupad na ang rocket. Ang sweldo, kanus-a?','Resolution nako kay magtipid. Sugdan nako ugma.','Naa nay sparks! Sa langit ra lagi.','2027 na. Nag-type pa gihapon imong crush?']
+const jokes=[
+  'Sir, ang one month nga ChatGPT… apil sa deployment?',
+  'Ni-work sa akong laptop. Sa langit pud diay!',
+  'Sir, gi-center na nako ang div. Ikaw ra diay ang sulod.',
+  'Isa ra ka bug, Sir. Di na ka kabalik sa Yuta.'
+]
 let start=null,round=0,last=-1,next=0,bursts=[]
 $('launch').onclick=()=>{
   if(enabled && window.AudioContext){
@@ -71,11 +75,12 @@ $('launch').onclick=()=>{
     audio.resume()
   }
   $('launch').disabled=true
+  $('review').hidden=true
   document.body.classList.add('busy')
   start=performance.now(); last=-1
 }
-function burst(time,x,y,color){
-  bursts.push({time,x,y,color,rays:Array.from({length:48},()=>.52+rand()*.48)})
+function burst(time,x,y,color,radius=.17){
+  bursts.push({time,x,y,color,radius,rays:Array.from({length:48},()=>.52+rand()*.48)})
 }
 function frame(now){
   fx.clearRect(0,0,w,h)
@@ -92,11 +97,12 @@ function frame(now){
       last=step
     }
     if(t>=1.95 && t<3){
-      const u=(t-1.95)/1.05,r=size*.21
+      const u=(t-1.95)/1.05,r=size*.32
       const y=h*(1.12-.68*u*u)
       fx.fillStyle='#ffbe57'
       for(let i=0;i<70;i++)fx.fillRect(w/2+(rand()-.5)*r*.16,y+r*(.34+rand()),3,4)
       if(rocket.naturalWidth)fx.drawImage(rocket,w/2-r*.41,y-r/2,r*.82,r)
+      drawPilot(w/2,y-r*.09,r*.15)
     }
     if(t>=3){
       if(last===3){
@@ -104,16 +110,24 @@ function frame(now){
         colors.forEach((c,i)=>burst(now+i*180,i%2?.77:.23,i<2?.3:.58,c))
         last=4
       }
-      const scale=size*.56*(1-Math.pow(1-Math.min(1,(t-3)*1.7),3))
-      fx.globalAlpha=Math.min(1,Math.max(0,(5-t)*2))
-      for(const [x,y,c] of points){
-        fx.fillStyle=c
-        const r=Math.max(2,scale*.014)*(1+rand()*.36)
-        fx.fillRect(w/2+x*scale,h*.44+y*scale,r,r)
+      if(last===4){
+        burst(now,.5,.44,'#ffdc63',.42)
+        burst(now+95,.5,.44,'#ff598a',.34)
+        burst(now+205,.5,.44,'#7ffbff',.26)
+        last=5
+      }
+      const u=Math.min(1,(t-3)/1.55)
+      fx.globalAlpha=Math.max(0,1-u**5)
+      for(let i=0;i<10;i++){
+        const angle=tau*i/10+u*.6
+        const distance=size*.41*(1-(1-u)**3)
+        drawPilot(w/2+Math.cos(angle)*distance,h*.44+Math.sin(angle)*distance+size*.23*u*u,size*.042*u**.35)
       }
       fx.globalAlpha=1
     }
-    if(t>=5){
+    if(t>=4.55){
+      document.body.classList.add('done')
+      $('review').hidden=false
       start=null
       $('joke').textContent=jokes[round++%jokes.length]
       $('launch').textContent='Usab pa! ↗'
@@ -126,9 +140,9 @@ function frame(now){
   for(const b of bursts){
     const u=(now-b.time)/1750
     if(u<0)continue
-    fx.strokeStyle=b.color;fx.lineWidth=2
+    fx.strokeStyle=b.color;fx.lineWidth=b.radius>.2?3:2
     b.rays.forEach((length,i)=>{
-      const a=i*tau/48,R=size*.17*length
+      const a=i*tau/48,R=size*b.radius*length
       for(let j=0;j<5;j++){
         const v=Math.max(0,u-j*.045)
         fx.globalAlpha=(1-u)*(1-j*.18)
