@@ -1,0 +1,50 @@
+﻿<!doctype html>
+<html lang="ceb">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Putukan Mo Ko! • 2027</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#fff5dc;background:radial-gradient(ellipse at 50% 105%,#eb6380,#603699 36%,#24175a 66%,#0c0c30 96%);font-family:Arial,sans-serif;text-align:center}
+canvas,output{position:fixed;inset:0;pointer-events:none}
+header{position:absolute;top:0;width:100%;padding:clamp(15px,3vw,38px) 5%;display:flex;align-items:center;justify-content:space-between;letter-spacing:1.5px;font-size:clamp(11px,1.3vw,16px);z-index:2}
+b{color:#ffdc79}
+button{font:bold 14px Arial;color:inherit;cursor:pointer;border-radius:50px;padding:10px 16px;background:#18133d99;border:1px solid #ffffff55}
+main{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:100svh;padding:68px 0 11vh;transition:opacity .3s}
+svg{height:min(24svh,43vw);animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 0 22px #ff967d55)}
+@keyframes bob{0%,100%{transform:rotate(14deg)}50%{transform:translateY(-9px) rotate(21deg)}}
+h1,strong{font-family:"Arial Black",Arial,sans-serif;font-weight:1000;letter-spacing:-.065em;line-height:1;margin:0;text-shadow:0 .07em #872861,0 .105em #281340}
+h1{font-size:min(10.8vw,9svh);transform:rotate(-3deg);margin-bottom:.06em}
+strong{font-size:min(34vw,22svh);color:#ffda59;text-shadow:0 .045em #f88835,0 .085em #ae355b,0 .11em #311447;padding-right:.06em}
+p{font-size:clamp(15px,2.3svh,22px);font-weight:bold;margin:4svh 12px 3svh;text-shadow:0 2px 5px #271354}
+#launch{background:#ff485d;border:3px solid #fff2ce;box-shadow:0 6px #ae1746,0 10px #2e174a;padding:.65em 2em;font-size:clamp(20px,3svh,30px);font-weight:900;transition:transform .15s}
+#launch:hover{transform:translateY(-4px) scale(1.04)}
+output{display:grid;place-items:center;font:bold 28vmin Arial;color:#ffdb66;text-shadow:0 7px #d94158}
+.busy main{opacity:0;pointer-events:none}
+</style>
+<canvas id="sky"></canvas>
+<header><b>✦ &nbsp; PUTUKAN MO KO!</b><button id="sound" aria-pressed="true">♪ &nbsp; Sound on</button></header>
+<main>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 217" aria-label="Nakangisi nga rocket" role="img">
+<g stroke="#211439" stroke-width="5" stroke-linejoin="round">
+<path fill="#ff7435" d="M66 150Q60 175 90 212Q120 175 114 150Z"/>
+<path fill="#fff379" stroke="none" d="M78 157Q75 175 90 194Q105 175 102 157Z"/>
+<path fill="#fa4259" d="M58 95Q16 109 20 171L65 142H115L160 171Q164 109 122 95Z"/>
+<path fill="#9488bd" d="M60 135H120L114 159H66Z"/>
+<path fill="#fff3d7" d="M90 5Q28 52 56 143H124Q152 52 90 5Z"/>
+<path fill="#e4b9ca" stroke="none" d="M100 20Q139 77 103 140H122Q143 65 100 20"/>
+<path fill="#ff4656" d="M90 5Q65 24 55 55Q90 44 125 55Q115 24 90 5Z"/>
+<path d="M76 35L84 25" stroke="white" stroke-linecap="round"/>
+<circle cx="90" cy="89" r="32" fill="#57d9ef"/>
+<circle cx="90" cy="89" r="24" fill="#29204b"/>
+<path d="M76 86Q80 76 84 86M96 86Q100 76 104 86" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
+<path d="M80 94H100Q90 113 80 94" fill="#ff798f" stroke="none"/>
+</g></svg>
+<h1>Happy New Year!</h1><strong>2027</strong>
+<p id="joke" aria-live="polite">Bag-ong tuig, pareho gihapong nawng.</p>
+<button id="launch">Putuka na! &nbsp; ↗</button>
+</main>
+<canvas id="show"></canvas>
+<output id="count"></output>
+<script src="sky.js"></script>
+</html>

@@ -1,0 +1,6 @@
+﻿services:
+  - type: web
+    name: putukan-mo-ko
+    runtime: static
+    buildCommand: echo Ready
+    staticPublishPath: ./public
