@@ -544,7 +544,7 @@ function frame(now){
       quote.textContent=isJet?'“Sir Daniel, saklolo!”':danielQuote
       $('review').hidden=false
       start=null
-      $('joke').textContent=isJet?'Sir, nag-commit ako… sa maling planeta!':jokes[Math.floor(round/2)%jokes.length]
+      $('joke').textContent=isJet?'Sir, nag-commit ako… sa maling tao!':jokes[Math.floor(round/2)%jokes.length]
       $('hint').textContent=isJet?'Pindutin ulit para si Sir Daniel naman ang sumagip! ↓':'Pindutin ulit para paliparin si Sir JetDev! ↓'
       $('hint').hidden=false
       round++
