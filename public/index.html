@@ -1,5 +1,5 @@
 ﻿<!doctype html>
-<html lang="ceb">
+<html lang="tl">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Putukan ni Sir Daniel Zan Baltazar • 2027</title>
@@ -37,11 +37,39 @@ small{font-weight:900;color:#ffdf72;letter-spacing:.1em;font-size:clamp(11px,2vm
 .quote:before{content:"";position:absolute;bottom:99%;left:48%;border:14px solid transparent;border-bottom-color:#fff6dc}
 @keyframes pop{from{transform:scale(.1) rotate(-12deg);opacity:0}70%{transform:scale(1.08) rotate(3deg)}to{transform:rotate(-2deg)}}
 p{max-width:92vw;text-wrap:balance}
+
+#launch{font-family:Consolas,monospace;font-size:clamp(17px,4.9vw,27px);padding:.7em 1.2em}
+#launch::before{content:"$ ";color:#ffeb96}
+output{align-content:center;gap:4vh}
+output:empty{display:none}
+output::after{content:attr(data-command);font:bold min(4.3vw,24px) Consolas,monospace;color:#77ffbf;text-shadow:none;background:#100e2e;border:1px solid #9276d8;border-radius:14px;padding:1em;box-shadow:0 6px #241344}
+
+.jet .medal img{transform:none}
+.done #joke{margin-bottom:1.2svh}
+#hint{color:#ffed97;font:bold clamp(14px,2svh,20px) Arial;margin:0 12px 2.2svh;text-shadow:0 2px 4px #341143;text-wrap:balance}
+
+#shout{position:fixed;top:65%;left:50%;z-index:3;pointer-events:none;white-space:nowrap;font:1000 min(9vw,8svh) "Arial Black",Arial;color:#ffdf58;letter-spacing:-.055em;text-shadow:0 .07em #ed3954,0 .13em #201136;-webkit-text-stroke:.025em #201136;animation:yell 1.55s both}
+@keyframes yell{
+  0%{transform:translateX(-50%) scale(.15) rotate(-12deg)}
+  12%{transform:translateX(-50%) scale(1.1) rotate(4deg)}
+  22%,75%{transform:translateX(-50%) rotate(-4deg);opacity:1}
+  100%{transform:translate(-50%,-35%) scale(.92);opacity:0}
+}
+
+.welcome h1,.welcome strong{display:block}
+.welcome h1{animation:pop .6s both}
+.welcome strong{font-size:min(36vw,27svh);animation:revealYear .8s .25s both}
+.welcome #joke{margin-top:5svh}
+@keyframes revealYear{
+  0%{opacity:0;transform:translateY(25%) scale(.4)}
+  65%{transform:scale(1.06);filter:brightness(1.6)}
+  100%{opacity:1;transform:scale(1)}
+}
 </style>
 <canvas id="sky"></canvas>
-<header><b>✦ &nbsp; PUTUKAN NI SIR DANIEL ZAN BALTAZAR</b><button id="sound" aria-pressed="true">♪ &nbsp; Sound on</button></header>
+<header><b>✦ &nbsp; PUTUKAN NI SIR DANIEL ZAN BALTAZAR</b><button id="sound" aria-pressed="true">♪ &nbsp; May tunog</button></header>
 <main>
-<div class="ship"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 217" aria-label="Rocket ni Sir Daniel" role="img">
+<div class="ship"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 217" aria-label="Rocket ni Sir JetDev" role="img">
 <g stroke="#211439" stroke-width="5" stroke-linejoin="round">
 <path fill="#ff7435" d="M66 150Q60 175 90 212Q120 175 114 150Z"/>
 <path fill="#fff379" stroke="none" d="M78 157Q75 175 90 194Q105 175 102 157Z"/>
@@ -55,17 +83,19 @@ p{max-width:92vw;text-wrap:balance}
 <circle cx="90" cy="89" r="24" fill="#29204b"/>
 <path d="M76 86Q80 76 84 86M96 86Q100 76 104 86" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
 <path d="M80 94H100Q90 113 80 94" fill="#ff798f" stroke="none"/>
-</g></svg><img class="pilot" src="baltazar.jpg" alt="Sir Daniel Zan Baltazar"></div>
+</g></svg><img class="pilot" src="jetdev.jpg" alt="Sir JetDev"></div>
 <section id="review" aria-live="polite" hidden>
 <div class="medal"><img src="baltazar.jpg" alt="Sir Daniel Zan Baltazar"></div>
 <small>★ &nbsp; SIR DANIEL ZAN BALTAZAR &nbsp; ★</small>
-<div class="quote">“pwd na web developer”</div>
+<div class="quote notranslate" translate="no">“PWD na web developer”</div>
 </section>
-<h1>Happy New Year!</h1><strong>2027</strong>
-<p id="joke" aria-live="polite">Sir, i-deploy na nako? Sa langit lang sa?</p>
-<button id="launch">I-launch si Sir! &nbsp; ↗</button>
+<h1 lang="en" translate="no">Happy New Year!</h1><strong>2027</strong>
+<p id="joke" aria-live="polite">Sir Daniel, sarili ko pala ang na-git add ko! 😭</p>
+<div id="hint" aria-live="polite" hidden></div>
+<button id="launch" aria-describedby="hint">git push jetdev ↗</button>
 </main>
 <canvas id="show"></canvas>
+<div id="shout" role="status" translate="no" hidden>GIT COMMIIIT!</div>
 <output id="count"></output>
 <script src="sky.js"></script>
 </html>
